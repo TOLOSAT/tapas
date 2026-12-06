@@ -59,7 +59,7 @@ returnCode_t BufferWrite(bufferNo_t buffer, data_t data, length_t length)
     returnCode_t return_value = RET_SUCCESSFUL;
 
     // Check parameter(s)
-    if ((IS_A_VALID_BUFFER(buffer)) || (data == NULL) || (length == 0u))
+    if ((IS_A_VALID_BUFFER(buffer)) && (data != NULL) && (length != 0u))
     {
         taskNo_t current_task = GetCurrentTask();
         if (current_task != NO_TASK)
@@ -102,7 +102,7 @@ returnCode_t BufferRead(bufferNo_t buffer, data_t data, length_t length)
     returnCode_t return_value = RET_SUCCESSFUL;
 
     // Check parameter(s)
-    if ((IS_A_VALID_BUFFER(buffer)) || (data == NULL) || (length == 0u))
+    if ((IS_A_VALID_BUFFER(buffer)) && (data != NULL) && (length != 0u))
     {
         taskNo_t current_task = GetCurrentTask();
         if (current_task != NO_TASK)
@@ -204,7 +204,7 @@ static returnCode_t GetBufferCount(bufferNo_t buffer, length_t *count)
     returnCode_t return_value = RET_SUCCESSFUL;
 
     // Check parameter(s)
-    if ((IS_A_VALID_BUFFER(buffer)) || (count != NULL))
+    if ((IS_A_VALID_BUFFER(buffer)) && (count != NULL))
     {
         taskNo_t current_task = GetCurrentTask();
         if (current_task != NO_TASK)
