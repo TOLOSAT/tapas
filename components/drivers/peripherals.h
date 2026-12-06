@@ -71,36 +71,28 @@ typedef enum
 } peripheralType_t;
 
 /**
- * @enum    peripheralSyncMode_t
- * @brief   Peripheral synchronisation mode typedef enum
- */
-typedef enum
-{
-    PERIPHERAL_SYNCHRONOUS  = 0u, /**< Mode synchronous (e.g. interrupt or DMA) */
-    PERIPHERAL_ASYNCHRONOUS = 1u, /**< Mode asynchronous (e.g. polling) */
-} peripheralSyncMode_t;
-
-/**
  * @enum    peripheralDataFlow_t
  * @brief   Peripheral TX-RX data flow typedef enum
  */
 typedef enum
 {
-    PERIPHERAL_FLOW_COUPLED     = 0u, /**< TX and RX are coupled */
-    PERIPHERAL_FLOW_INDEPENDENT = 1u, /**< TX and RX are independent */
+    PERIPHERAL_FLOW_COUPLED     = 0u, /**< TX and RX share a single global mutex (one owner for both directions) */
+    PERIPHERAL_FLOW_INDEPENDENT = 1u, /**< TX and RX have distinct mutexes (independent owners) */
 } peripheralDataFlow_t;
 
 /**
  * @struct  peripheralConf_t
  * @brief   Struct type of a peripheral configuration
+ * @note    Waiting behaviour depends on the driving mode: polling means busy-wait
+ *          inside the driver call, IRQ/DMA means passive wait on the
+ *          SIGNAL_PERIPHERAL_TX_DONE/RX_DONE signals
  */
 typedef struct
 {
-    peripheralNo_t peripheral;            /**< @brief Peripheral reference number */
-    peripheralType_t type;                /**< @brief Peripheral type (GPIO, UART, I2C, ...) */
-    peripheralSyncMode_t synchronisation; /**< @brief Peripheral synchronisation (synchronous, asynchronous) */
-    peripheralDataFlow_t flow_type;       /**< @brief Peripheral flow type (TX and RX coupled or independant) */
-    const void *p_conf;                   /**< @brief Pointer to the peripheral configuration */
+    peripheralNo_t peripheral;      /**< @brief Peripheral reference number */
+    peripheralType_t type;          /**< @brief Peripheral type (GPIO, UART, I2C, ...) */
+    peripheralDataFlow_t flow_type; /**< @brief Peripheral flow type (TX and RX coupled or independant) */
+    const void *p_conf;             /**< @brief Pointer to the peripheral configuration */
 } peripheralConf_t;
 
 /**

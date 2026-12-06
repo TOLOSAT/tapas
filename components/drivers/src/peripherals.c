@@ -18,6 +18,7 @@
 
 /*************************** Functions Declarations **************************/
 
+static drivingMode_t PeripheralGetDrivingMode(peripheralNo_t peripheral);
 static returnCode_t PeripheralSetCallback(peripheralNo_t peripheral);
 static void PeripheralLock(peripheralNo_t peripheral);
 static void PeripheralUnlock(peripheralNo_t peripheral);
@@ -35,6 +36,42 @@ static bool peripherals_mutexes_initialised = false;
 /*************************** Functions Definitions ***************************/
 
 /**
+ * @fn          PeripheralGetDrivingMode(peripheralNo_t peripheral)
+ * @brief       Get the driving mode of a peripheral (POLLING_MODE for GPIO, configured default mode for the typed peripherals)
+ * @param[in]   peripheral  Peripheral to query
+ * @return      Driving mode of the peripheral
+ */
+static drivingMode_t PeripheralGetDrivingMode(peripheralNo_t peripheral)
+{
+    drivingMode_t driving_mode = POLLING_MODE;
+
+    switch (PERIPHERAL_CONF(peripheral).type)
+    {
+        case PERIPHERAL_GPIO :
+            // GPIO peripherals are always driven in polling mode
+            driving_mode = POLLING_MODE;
+            break;
+        case PERIPHERAL_UART :
+            driving_mode = ((const uartConf_t *const)PERIPHERAL_CONF(peripheral).p_conf)->default_mode;
+            break;
+        case PERIPHERAL_I2C :
+            driving_mode = ((const i2cConf_t *const)PERIPHERAL_CONF(peripheral).p_conf)->default_mode;
+            break;
+        case PERIPHERAL_SPI :
+            driving_mode = ((const spiConf_t *const)PERIPHERAL_CONF(peripheral).p_conf)->default_mode;
+            break;
+        case PERIPHERAL_OW :
+            driving_mode = ((const owConf_t *const)PERIPHERAL_CONF(peripheral).p_conf)->default_mode;
+            break;
+        default :
+            KernelPanic();
+            break;
+    }
+
+    return driving_mode;
+}
+
+/**
  * @copydoc InitPeripherals
  */
 void InitPeripherals(void)
@@ -45,31 +82,25 @@ void InitPeripherals(void)
     // Init all peripherals
     while (PERIPHERAL_CONF(peripheral).peripheral != NO_PERIPHERAL)
     {
-        drivingMode_t driving_mode = POLLING_MODE;
-        // Initialise peripheral depending of the peripheral type and get driving mode
+        // Initialise peripheral depending of the peripheral type
         switch (PERIPHERAL_CONF(peripheral).type)
         {
             case PERIPHERAL_GPIO :
                 return_value =
                     GpioOpen((gpioInst_t *)PERIPHERAL_DESC(peripheral).p_inst, (const gpioConf_t *const)PERIPHERAL_CONF(peripheral).p_conf);
-                driving_mode = POLLING_MODE;
                 break;
             case PERIPHERAL_UART :
                 return_value =
                     UartOpen((uartInst_t *)PERIPHERAL_DESC(peripheral).p_inst, (const uartConf_t *const)PERIPHERAL_CONF(peripheral).p_conf);
-                driving_mode = ((const uartConf_t *const)PERIPHERAL_CONF(peripheral).p_conf)->default_mode;
                 break;
             case PERIPHERAL_I2C :
                 return_value = I2cOpen((i2cInst_t *)PERIPHERAL_DESC(peripheral).p_inst, (const i2cConf_t *const)PERIPHERAL_CONF(peripheral).p_conf);
-                driving_mode = ((const i2cConf_t *const)PERIPHERAL_CONF(peripheral).p_conf)->default_mode;
                 break;
             case PERIPHERAL_SPI :
                 return_value = SpiOpen((spiInst_t *)PERIPHERAL_DESC(peripheral).p_inst, (const spiConf_t *const)PERIPHERAL_CONF(peripheral).p_conf);
-                driving_mode = ((const spiConf_t *const)PERIPHERAL_CONF(peripheral).p_conf)->default_mode;
                 break;
             case PERIPHERAL_OW :
                 return_value = OwOpen((owInst_t *)PERIPHERAL_DESC(peripheral).p_inst, (const owConf_t *const)PERIPHERAL_CONF(peripheral).p_conf);
-                driving_mode = ((const owConf_t *const)PERIPHERAL_CONF(peripheral).p_conf)->default_mode;
                 break;
             default :
                 KernelPanic();
@@ -78,14 +109,6 @@ void InitPeripherals(void)
 
         // Check peripheral init return
         if (return_value != RET_SUCCESSFUL)
-        {
-            KernelPanic();
-        }
-
-        // Checks that the synchronisation parameter is consistent with the driving type
-        if (((driving_mode == POLLING_MODE) && (PERIPHERAL_CONF(peripheral).synchronisation == PERIPHERAL_ASYNCHRONOUS))
-            || ((driving_mode == INTERRUPT_MODE) && (PERIPHERAL_CONF(peripheral).synchronisation == PERIPHERAL_SYNCHRONOUS))
-            || ((driving_mode == DMA_MODE) && (PERIPHERAL_CONF(peripheral).synchronisation == PERIPHERAL_SYNCHRONOUS)))
         {
             KernelPanic();
         }
@@ -182,8 +205,8 @@ returnCode_t PeripheralWrite(peripheralNo_t peripheral, data_t data, length_t le
                 break;
         }
 
-        // If the peripheral is asynchronous wait for TX complete signal from IRQ
-        if (PERIPHERAL_CONF(peripheral).synchronisation == PERIPHERAL_ASYNCHRONOUS)
+        // If the peripheral is not driven in polling mode, wait for TX complete signal from IRQ/DMA
+        if (PeripheralGetDrivingMode(peripheral) != POLLING_MODE)
         {
             return_value = WaitSignal(SIGNAL_PERIPHERAL_TX_DONE);
         }
@@ -244,8 +267,8 @@ returnCode_t PeripheralRead(peripheralNo_t peripheral, data_t data, length_t len
                 break;
         }
 
-        // If the peripheral is asynchronous wait for RX complete signal from IRQ
-        if (PERIPHERAL_CONF(peripheral).synchronisation == PERIPHERAL_ASYNCHRONOUS)
+        // If the peripheral is not driven in polling mode, wait for RX complete signal from IRQ/DMA
+        if (PeripheralGetDrivingMode(peripheral) != POLLING_MODE)
         {
             return_value = WaitSignal(SIGNAL_PERIPHERAL_RX_DONE);
         }

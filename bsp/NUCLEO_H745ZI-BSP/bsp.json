@@ -4,7 +4,6 @@
             {
                 "ref": "PERIPH_UART1",
                 "type": "UART",
-                "synchronisation": "ASYNCHRONOUS",
                 "flow_type": "FLOW_INDEPENDENT",
                 "default_mode": "DMA_MODE",
                 "periph": "USART3",
@@ -40,7 +39,6 @@
             {
                 "ref": "PERIPH_UART2",
                 "type": "UART",
-                "synchronisation": "ASYNCHRONOUS",
                 "flow_type": "FLOW_INDEPENDENT",
                 "default_mode": "INTERRUPT_MODE",
                 "periph": "USART6",
@@ -64,7 +62,6 @@
             {
                 "ref": "PERIPH_I2C1",
                 "type": "I2C",
-                "synchronisation": "ASYNCHRONOUS",
                 "flow_type": "FLOW_COUPLED",
                 "default_mode": "INTERRUPT_MODE",
                 "periph": "I2C1",
@@ -87,7 +84,6 @@
             {
                 "ref": "PERIPH_OW1",
                 "type": "OW",
-                "synchronisation": "ASYNCHRONOUS",
                 "flow_type": "FLOW_COUPLED",
                 "default_mode": "INTERRUPT_MODE",
                 "timer": "TIM5",

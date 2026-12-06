@@ -41,7 +41,7 @@
  * @note    1. Multiply by the kernel tick frequency using a 64-bit intermediate to avoid overflow
  * @note    2. Divide by 1000 with truncation (result rounded down, e.g. 5 ms at 100 Hz -> 0 tick)
  */
-#define MS_TO_TICK(ms, kernel_freq) ((tick_t)(((uint64_t)(ms) * (uint64_t)(kernel_freq)) / 1000u))
+#define MS_TO_TICK(ms, kernel_freq)        ((tick_t)(((uint64_t)(ms) * (uint64_t)(kernel_freq)) / 1000u))
 
 #endif /* TIME_CONVERSIONS_H */
 
