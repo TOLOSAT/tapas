@@ -10,7 +10,7 @@
 /******************************* Include Files *******************************/
 
 #include "initialisation.h"
-#include "buffers.h"
+#include "queues.h"
 #include "core/tasks.h"
 #include "timers.h"
 #include "drivers/common.h"
@@ -98,8 +98,8 @@ void init(void)
     // Create all tasks
     CreateTasks();
 
-    // Create all buffers
-    CreateBuffers();
+    // Create all queues
+    CreateQueues();
 
     // Create all timers
     CreateTimers();

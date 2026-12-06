@@ -1,7 +1,7 @@
 /**
- * @file    buffers.c
+ * @file    queues.c
  * @author  Merlin Kooshmanian
- * @brief   Source file defining buffers
+ * @brief   Source file defining queues
  *
  * @copyright Copyright (c) TOLOSAT 2026
  * SPDX-License-Identifier: Apache-2.0
@@ -9,7 +9,7 @@
 
 /******************************* Include Files *******************************/
 
-#include "buffers.h"
+#include "queues.h"
 #include "core/tasks.h"
 #include "fdir/fdir.h"
 
@@ -17,59 +17,59 @@
 
 /*************************** Functions Declarations **************************/
 
-static returnCode_t GetBufferCount(bufferNo_t buffer, length_t *count);
+static returnCode_t GetQueueCount(queueNo_t queue, length_t *count);
 
 /*************************** Variables Definitions ***************************/
 
 /**
- * @copydoc g_buffers_desc_table
+ * @copydoc g_queues_desc_table
  */
-bufferDesc_t g_buffers_desc_table[CONFIG_MAX_NB_BUFFERS] = { 0 };
+queueDesc_t g_queues_desc_table[CONFIG_MAX_NB_QUEUES] = { 0 };
 
 /*************************** Functions Definitions ***************************/
 
 /**
- * @copydoc CreateBuffers
+ * @copydoc CreateQueues
  */
-void CreateBuffers(void)
+void CreateQueues(void)
 {
-    bufferNo_t buffer = 1u;
+    queueNo_t queue = 1u;
 
-    // Create every buffer
-    while (BUFFER_CONF(buffer).buffer != NO_BUFFER)
+    // Create every queue
+    while (QUEUE_CONF(queue).queue != NO_QUEUE)
     {
-        BUFFER_DESC(buffer).handle = xQueueCreate(BUFFER_CONF(buffer).max_nb,    // Buffer depth
-                                                  BUFFER_CONF(buffer).max_size); // Buffer size
-        if (BUFFER_DESC(buffer).handle == NULL)
+        QUEUE_DESC(queue).handle = xQueueCreate(QUEUE_CONF(queue).max_nb,    // Queue depth
+                                                QUEUE_CONF(queue).max_size); // Queue size
+        if (QUEUE_DESC(queue).handle == NULL)
         {
             KernelPanic();
         }
 
-        // Indicates the buffer is initialised
-        BUFFER_DESC(buffer).status = DESC_USED;
-        buffer++;
+        // Indicates the queue is initialised
+        QUEUE_DESC(queue).status = DESC_USED;
+        queue++;
     }
 }
 
 /**
- * @copydoc BufferWrite
+ * @copydoc QueueWrite
  */
-returnCode_t BufferWrite(bufferNo_t buffer, data_t data, length_t length)
+returnCode_t QueueWrite(queueNo_t queue, data_t data, length_t length)
 {
     returnCode_t return_value = RET_SUCCESSFUL;
 
     // Check parameter(s)
-    if ((IS_A_VALID_BUFFER(buffer)) && (data != NULL) && (length != 0u))
+    if ((IS_A_VALID_QUEUE(queue)) && (data != NULL) && (length != 0u))
     {
         taskNo_t current_task = GetCurrentTask();
         if (current_task != NO_TASK)
         {
-            if ((length > BUFFER_CONF(buffer).max_size) || (BUFFER_CONF(buffer).sender == current_task) || (BUFFER_CONF(buffer).sender == ALL_TASKS))
+            if ((length > QUEUE_CONF(queue).max_size) || (QUEUE_CONF(queue).sender == current_task) || (QUEUE_CONF(queue).sender == ALL_TASKS))
             {
-                BaseType_t test_value = xQueueSendToBack(BUFFER_DESC(buffer).handle, data, 0u);
+                BaseType_t test_value = xQueueSendToBack(QUEUE_DESC(queue).handle, data, 0u);
                 if (test_value == pdTRUE)
                 {
-                    BUFFER_DESC(buffer).nb_msg++;
+                    QUEUE_DESC(queue).nb_msg++;
                 }
                 else
                 {
@@ -95,25 +95,24 @@ returnCode_t BufferWrite(bufferNo_t buffer, data_t data, length_t length)
 }
 
 /**
- * @copydoc BufferRead
+ * @copydoc QueueRead
  */
-returnCode_t BufferRead(bufferNo_t buffer, data_t data, length_t length)
+returnCode_t QueueRead(queueNo_t queue, data_t data, length_t length)
 {
     returnCode_t return_value = RET_SUCCESSFUL;
 
     // Check parameter(s)
-    if ((IS_A_VALID_BUFFER(buffer)) && (data != NULL) && (length != 0u))
+    if ((IS_A_VALID_QUEUE(queue)) && (data != NULL) && (length != 0u))
     {
         taskNo_t current_task = GetCurrentTask();
         if (current_task != NO_TASK)
         {
-            if ((length > BUFFER_CONF(buffer).max_size) || (BUFFER_CONF(buffer).receiver == current_task)
-                || (BUFFER_CONF(buffer).receiver == ALL_TASKS))
+            if ((length > QUEUE_CONF(queue).max_size) || (QUEUE_CONF(queue).receiver == current_task) || (QUEUE_CONF(queue).receiver == ALL_TASKS))
             {
-                BaseType_t test_value = xQueueReceive(BUFFER_DESC(buffer).handle, data, 0);
+                BaseType_t test_value = xQueueReceive(QUEUE_DESC(queue).handle, data, 0);
                 if (test_value == pdTRUE)
                 {
-                    BUFFER_DESC(buffer).nb_msg--;
+                    QUEUE_DESC(queue).nb_msg--;
                 }
                 else
                 {
@@ -139,43 +138,43 @@ returnCode_t BufferRead(bufferNo_t buffer, data_t data, length_t length)
 }
 
 /**
- * @copydoc BufferIoctl
+ * @copydoc QueueIoctl
  */
-returnCode_t BufferIoctl(bufferNo_t buffer, uint32_t cmd, void *data, uint32_t data_size)
+returnCode_t QueueIoctl(queueNo_t queue, uint32_t cmd, void *data, uint32_t data_size)
 {
     returnCode_t return_value = RET_SUCCESSFUL;
 
     // Check parameter(s)
-    if (IS_A_VALID_BUFFER(buffer))
+    if (IS_A_VALID_QUEUE(queue))
     {
         switch (cmd)
         {
-            case IOCTL_BUFFER_GET_COUNT :
+            case IOCTL_QUEUE_GET_COUNT :
                 if (data_size == sizeof(length_t))
                 {
-                    return_value = GetBufferCount(buffer, data);
+                    return_value = GetQueueCount(queue, data);
                 }
                 else
                 {
                     return_value = RET_INVALID_PARAM;
                 }
                 break;
-            case IOCTL_BUFFER_GET_RECEIVER :
+            case IOCTL_QUEUE_GET_RECEIVER :
                 if (data_size == sizeof(taskNo_t))
                 {
                     taskNo_t *receiver = (taskNo_t *)data;
-                    *receiver          = BUFFER_CONF(buffer).receiver;
+                    *receiver          = QUEUE_CONF(queue).receiver;
                 }
                 else
                 {
                     return_value = RET_INVALID_PARAM;
                 }
                 break;
-            case IOCTL_BUFFER_GET_SENDER :
+            case IOCTL_QUEUE_GET_SENDER :
                 if (data_size == sizeof(taskNo_t))
                 {
                     taskNo_t *sender = (taskNo_t *)data;
-                    *sender          = BUFFER_CONF(buffer).sender;
+                    *sender          = QUEUE_CONF(queue).sender;
                 }
                 else
                 {
@@ -192,26 +191,26 @@ returnCode_t BufferIoctl(bufferNo_t buffer, uint32_t cmd, void *data, uint32_t d
 }
 
 /**
- * @fn          GetBufferCount(bufferNo_t buffer, length_t *count)
- * @brief       Function that read how many messages there is in a buffer
- * @param[in]   buffer  Reference of the buffer (in BUFFERS_ENUM)
- * @param[out]  count   How many message there is in the buffer
- * @retval      #RET_SUCCESSFUL if reading buffer capacity is successful
- * @retval      #RET_INVALID_PARAM if buffer does not exist or the current task is not the receiver
+ * @fn          GetQueueCount(queueNo_t queue, length_t *count)
+ * @brief       Function that read how many messages there is in a queue
+ * @param[in]   queue   Reference of the queue (as #define in queues_conf.h)
+ * @param[out]  count   How many message there is in the queue
+ * @retval      #RET_SUCCESSFUL if reading queue capacity is successful
+ * @retval      #RET_INVALID_PARAM if queue does not exist or the current task is not the receiver
  */
-static returnCode_t GetBufferCount(bufferNo_t buffer, length_t *count)
+static returnCode_t GetQueueCount(queueNo_t queue, length_t *count)
 {
     returnCode_t return_value = RET_SUCCESSFUL;
 
     // Check parameter(s)
-    if ((IS_A_VALID_BUFFER(buffer)) && (count != NULL))
+    if ((IS_A_VALID_QUEUE(queue)) && (count != NULL))
     {
         taskNo_t current_task = GetCurrentTask();
         if (current_task != NO_TASK)
         {
-            if ((BUFFER_CONF(buffer).receiver == current_task) || (BUFFER_CONF(buffer).receiver == ALL_TASKS))
+            if ((QUEUE_CONF(queue).receiver == current_task) || (QUEUE_CONF(queue).receiver == ALL_TASKS))
             {
-                *count = uxQueueMessagesWaiting(BUFFER_DESC(buffer).handle);
+                *count = uxQueueMessagesWaiting(QUEUE_DESC(queue).handle);
             }
             else
             {

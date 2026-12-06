@@ -32,8 +32,8 @@
 #define ALL_TASKS                     (-1u) /**< Reference number to refer to all tasks */
 #define NO_PERIOD                     0u    /**< Reference for period when a task is aperiodic */
 
-#define NO_BUFFER                     0u    /**< Reference number to refer for no buffer */
-#define ALL_BUFFERS                   (-1u) /**< Reference number to refer to all buffers */
+#define NO_QUEUE                      0u    /**< Reference number to refer for no queue */
+#define ALL_QUEUES                    (-1u) /**< Reference number to refer to all queues */
 
 #define NO_MUTEX                      0u    /**< Reference number to refer for no mutex */
 #define ALL_MUTEXES                   (-1u) /**< Reference number to refer to all mutexes */
@@ -108,9 +108,9 @@
 
 #define IOCTL_SET_EXTRA_INFO          0u /**< Generic IOTCL command to set device extra info */
 
-#define IOCTL_BUFFER_GET_COUNT        100u /**< BUFFER IOCTL get buffer count (how many message are in the buffer) */
-#define IOCTL_BUFFER_GET_RECEIVER     101u /**< BUFFER IOCTL get buffer receiver */
-#define IOCTL_BUFFER_GET_SENDER       102u /**< BUFFER IOCTL get buffer sender */
+#define IOCTL_QUEUE_GET_COUNT         100u /**< QUEUE IOCTL get queue count (how many message are in the queue) */
+#define IOCTL_QUEUE_GET_RECEIVER      101u /**< QUEUE IOCTL get queue receiver */
+#define IOCTL_QUEUE_GET_SENDER        102u /**< QUEUE IOCTL get queue sender */
 
 #define IOCTL_FS_GET_SIZE             200u /**< FS IOCTL get file size */
 #define IOCTL_FS_SEEK                 201u /**< FS IOCTL moves read/write pointer in the file */

@@ -24,7 +24,7 @@
 
 #include "kernel_autoconf.h"
 #include "kernel_types.h"
-#include "buffers.h"
+#include "queues.h"
 #include "file-system/fs.h"
 #include "drivers/peripherals.h"
 
@@ -39,8 +39,8 @@
 typedef struct
 {
     descStatus_t status; /**< @brief Indicates if the descriptor is free or used */
-    deviceType_t type;   /**< @brief Device type (either buffer, file, peripheral) */
-    uint32_t resource;   /**< @brief The resource reference (buffer, file, or peripheral) */
+    deviceType_t type;   /**< @brief Device type (either queue, file, peripheral) */
+    uint32_t resource;   /**< @brief The resource reference (queue, file, or peripheral) */
 } deviceDesc_t;
 
 /*************************** Variables Declarations **************************/
@@ -57,8 +57,8 @@ extern deviceDesc_t g_devices_table[CONFIG_MAX_NB_DEVICES];
  * @fn          DeviceOpen(deviceNo_t *device, deviceType_t type, uint32_t resource)
  * @brief       Function that creates a device for a given peripheral
  * @param[out]  device      Device numero that has been allocated during the creation
- * @param[in]   type        Device type : either buffer, file or peripheral
- * @param[in]   resource   Buffer, file or peripheral to which to link
+ * @param[in]   type        Device type : either queue, file or peripheral
+ * @param[in]   resource   Queue, file or peripheral to which to link
  * @retval      #RET_INVALID_PARAM if device is a null pointer or peripheral does not exist
  * @retval      #RET_SUCCESSFUL else
  */

@@ -15,7 +15,7 @@
 #include "core/os.h"
 #include "time/time.h"
 #include "core/tasks.h"
-#include "buffers.h"
+#include "queues.h"
 #include "core/mutex.h"
 #include "devices.h"
 #include "core/signals.h"

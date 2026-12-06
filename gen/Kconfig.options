@@ -95,11 +95,11 @@ config MAX_NB_MUTEXES
     help
         Set the maximum number of mutexes that can be created.
 
-config MAX_NB_BUFFERS
-    int "Maximum number of buffers"
+config MAX_NB_QUEUES
+    int "Maximum number of queues"
     default 32
     help
-        Set the maximum number of buffers that can be created.
+        Set the maximum number of queues that can be created.
 
 config MAX_NB_TIMERS
     int "Maximum number of software timers"

@@ -84,7 +84,7 @@ extern timerDesc_t g_timers_desc_table[CONFIG_MAX_NB_TIMERS];
 
 /**
  * @fn          CreateTimers(void)
- * @brief       Function that send a message in a buffer
+ * @brief       Function that creates timers
  * @return      Nothing
  */
 extern void CreateTimers(void);

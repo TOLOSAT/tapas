@@ -12,7 +12,7 @@
 #include <string.h>
 
 #include "devices.h"
-#include "buffers.h"
+#include "queues.h"
 #include "file-system/fs.h"
 #include "drivers/peripherals.h"
 #include "monitoring/monitoring.h"
@@ -96,8 +96,8 @@ returnCode_t DeviceWrite(deviceNo_t device, data_t data, length_t length)
     {
         switch (g_devices_table[device].type)
         {
-            case DEVICE_TYPE_BUFFER :
-                return_value = BufferWrite(g_devices_table[device].resource, data, length);
+            case DEVICE_TYPE_QUEUE :
+                return_value = QueueWrite(g_devices_table[device].resource, data, length);
                 break;
             case DEVICE_TYPE_FILE :
                 return_value = FsWrite(g_devices_table[device].resource, data, length);
@@ -133,8 +133,8 @@ returnCode_t DeviceRead(deviceNo_t device, data_t data, length_t length)
     {
         switch (g_devices_table[device].type)
         {
-            case DEVICE_TYPE_BUFFER :
-                return_value = BufferRead(g_devices_table[device].resource, data, length);
+            case DEVICE_TYPE_QUEUE :
+                return_value = QueueRead(g_devices_table[device].resource, data, length);
                 break;
             case DEVICE_TYPE_FILE :
                 return_value = FsRead(g_devices_table[device].resource, data, length);
@@ -170,8 +170,8 @@ returnCode_t DeviceIoctl(deviceNo_t device, uint32_t cmd, void *data, uint32_t d
     {
         switch (g_devices_table[device].type)
         {
-            case DEVICE_TYPE_BUFFER :
-                return_value = BufferIoctl(g_devices_table[device].resource, cmd, data, data_size);
+            case DEVICE_TYPE_QUEUE :
+                return_value = QueueIoctl(g_devices_table[device].resource, cmd, data, data_size);
                 break;
             case DEVICE_TYPE_FILE :
                 return_value = FsIoctl(g_devices_table[device].resource, cmd, data, data_size);

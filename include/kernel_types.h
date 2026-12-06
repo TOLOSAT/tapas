@@ -79,25 +79,25 @@ typedef struct
 } taskConf_t;
 
 /*************************************/
-/************** BUFFERS **************/
+/************** QUEUES ***************/
 /*************************************/
 
-/** @brief Buffer reference number type definition */
-typedef uint32_t bufferNo_t;
+/** @brief Queue reference number type definition */
+typedef uint32_t queueNo_t;
 
 /**
- * @struct  bufferConf_t
- * @struct  bufferConf_t
- * @brief   Struct type definition of a buffer
+ * @struct  queueConf_t
+ * @struct  queueConf_t
+ * @brief   Struct type definition of a queue
  */
 typedef struct
 {
-    bufferNo_t buffer; /**< @brief Buffer reference number */
+    queueNo_t queue;   /**< @brief Queue reference number */
     taskNo_t sender;   /**< @brief Task reference number of the sender */
     taskNo_t receiver; /**< @brief Task reference number of the receiver */
-    length_t max_size; /**< @brief Maximum message size the buffer can handle */
-    length_t max_nb;   /**< @brief Maximum number of message the buffer can handle */
-} bufferConf_t;
+    length_t max_size; /**< @brief Maximum message size the queue can handle */
+    length_t max_nb;   /**< @brief Maximum number of message the queue can handle */
+} queueConf_t;
 
 /*************************************/
 /************** MUTEXES **************/
@@ -179,7 +179,7 @@ typedef uint32_t deviceNo_t;
  */
 typedef enum
 {
-    DEVICE_TYPE_BUFFER     = 0u, /**< Device is linked to a buffer */
+    DEVICE_TYPE_QUEUE      = 0u, /**< Device is linked to a queue */
     DEVICE_TYPE_FILE       = 1u, /**< Device is linked to a file */
     DEVICE_TYPE_PERIPHERAL = 2u, /**< Device is linked to a peripheral */
     DEVICE_TYPE_SYSTEM     = 3u, /**< Device is linked to a system device (e.g. kernel internal data) */
