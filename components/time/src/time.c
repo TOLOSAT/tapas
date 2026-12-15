@@ -99,7 +99,7 @@ void SleepPeriodic(void)
                 // Before sleeping check if we missed period
                 tick_t current_tick = xTaskGetTickCount();
                 tick_t next_period  = TASK_DESC(current_task).last_wake // Last time the task wakeup
-                                      + TASK_DESC(current_task).period; // + the task period
+                                     + TASK_DESC(current_task).period;  // + the task period
                 if (current_tick <= next_period)
                 {
                     // If period not missed, wait until next period

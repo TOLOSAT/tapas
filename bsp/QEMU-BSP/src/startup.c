@@ -339,7 +339,7 @@ void Reset_Handler(void)
     // Initialise the .bss section with zero
     section_size = (uint32_t)&__kernel_bss_end__ - (uint32_t)&__kernel_bss_start__; // cppcheck-suppress misra-c2012-11.4; Exception: memory needs to
                                                                                     // be addressed
-    ptr_ram      = (uint8_t *)&__kernel_bss_start__;
+    ptr_ram = (uint8_t *)&__kernel_bss_start__;
     for (uint32_t i = 0u; i < section_size; i++)
     {
         ptr_ram[i] = 0u;

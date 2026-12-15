@@ -651,7 +651,8 @@ static returnCode_t I2cCheckRXTX(i2cInst_t *i2c_inst)
         }
         else if ((i2c_inst->handle_struct.State == HAL_I2C_STATE_BUSY_RX) || (i2c_inst->handle_struct.State == HAL_I2C_STATE_BUSY_TX)
                  || (i2c_inst->handle_struct.State == HAL_I2C_STATE_BUSY_RX_LISTEN) || (i2c_inst->handle_struct.State == HAL_I2C_STATE_BUSY_TX_LISTEN)
-                 || (i2c_inst->handle_struct.State == HAL_I2C_STATE_BUSY) || (i2c_inst->handle_struct.State == HAL_I2C_STATE_LISTEN) || (i2c_inst->handle_struct.State == HAL_I2C_STATE_RESET))
+                 || (i2c_inst->handle_struct.State == HAL_I2C_STATE_BUSY) || (i2c_inst->handle_struct.State == HAL_I2C_STATE_LISTEN)
+                 || (i2c_inst->handle_struct.State == HAL_I2C_STATE_RESET))
         {
             return_value = RET_NOT_AVAILABLE;
         }
