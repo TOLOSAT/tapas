@@ -160,7 +160,7 @@ static returnCode_t UpdateSystemUsage(void)
         tmp_current_runtime_counter     = task_status.ulRunTimeCounter;
         tmp_current_total_counter       = getRunTimeCounterValue();
         TASK_USAGE(task).time_usage     = (uint8_t)(100u * (tmp_current_runtime_counter - last_task_runtime_counter[task])
-                                                / (tmp_current_total_counter - last_task_total_counter[task]));
+                                                    / (tmp_current_total_counter - last_task_total_counter[task]));
         last_task_runtime_counter[task] = tmp_current_runtime_counter;
         last_task_total_counter[task]   = tmp_current_total_counter;
 

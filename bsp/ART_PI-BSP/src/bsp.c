@@ -17,14 +17,14 @@
 
 // SDRAM defines
 // Note SDRAM Freq : HCLK3 / FMC_SDRAM_CLOCK_PERIOD_2 = 200MHz / 2 = 100 MHz -> tCK =10ns
-#define SDRAM_REFRESH_COUNT                   ((uint32_t)0x02FA) /**< SDRAM refresh rate ([(SDRAM self refresh time / number of row) x SDRAM CLK] – 20 = 762). */
-#define SDRAM_LOAD_TO_ACTIVE_DELAY            2                  /**< Delay between LOAD MODE and ACTIVE commands (tMRD = 15 ns -> 2 × tCK). */
-#define SDRAM_EXIT_SELF_REFRESH_DELAY         8                  /**< Delay to exit self-refresh mode (tXSR = 72 ns -> 8 × tCK). */
-#define SDRAM_SELF_REFRESH_TIME               5                  /**< Self-refresh period (tRAS = 42 ns -> 5 × tCK). */
-#define SDRAM_ROW_CYCLE_DELAY                 6                  /**< Row cycle delay (tRC = 60 ns -> 6 × tCK). */
-#define SDRAM_WRITE_RECOVERY_TIME             2                  /**< Write recovery time (tWR = 15 ns -> 2 × tCK). */
-#define SDRAM_RP_DELAY                        2                  /**< Row precharge delay (tRP = 15 ns -> 2 × tCK). */
-#define SDRAM_RCD_DELAY                       2                  /**< Row-to-column delay (tRCD = 15 ns -> 2 × tCK). */
+#define SDRAM_REFRESH_COUNT        ((uint32_t)0x02FA) /**< SDRAM refresh rate ([(SDRAM self refresh time / number of row) x SDRAM CLK] – 20 = 762). */
+#define SDRAM_LOAD_TO_ACTIVE_DELAY 2                  /**< Delay between LOAD MODE and ACTIVE commands (tMRD = 15 ns -> 2 × tCK). */
+#define SDRAM_EXIT_SELF_REFRESH_DELAY         8       /**< Delay to exit self-refresh mode (tXSR = 72 ns -> 8 × tCK). */
+#define SDRAM_SELF_REFRESH_TIME               5       /**< Self-refresh period (tRAS = 42 ns -> 5 × tCK). */
+#define SDRAM_ROW_CYCLE_DELAY                 6       /**< Row cycle delay (tRC = 60 ns -> 6 × tCK). */
+#define SDRAM_WRITE_RECOVERY_TIME             2       /**< Write recovery time (tWR = 15 ns -> 2 × tCK). */
+#define SDRAM_RP_DELAY                        2       /**< Row precharge delay (tRP = 15 ns -> 2 × tCK). */
+#define SDRAM_RCD_DELAY                       2       /**< Row-to-column delay (tRCD = 15 ns -> 2 × tCK). */
 #define SDRAM_MODEREG_BURST_LENGTH_2          ((uint16_t)0x0001) /**< SDRAM mode: burst length = 2. */
 #define SDRAM_MODEREG_BURST_TYPE_SEQUENTIAL   ((uint16_t)0x0000) /**< SDRAM mode: sequential burst type. */
 #define SDRAM_MODEREG_CAS_LATENCY_2           ((uint16_t)0x0020) /**< SDRAM mode: CAS latency = 2. */
@@ -260,11 +260,11 @@ static void HAL_FMC_MspInit(void)
     PE14   ------> FMC_D11
     PD8   ------> FMC_D13
     */
-    GPIO_InitStruct.Pin = GPIO_PIN_1 | GPIO_PIN_0 | GPIO_PIN_10 | GPIO_PIN_9 | GPIO_PIN_11 | GPIO_PIN_12 | GPIO_PIN_15 | GPIO_PIN_8 | GPIO_PIN_13
-                          | GPIO_PIN_7 | GPIO_PIN_14;
-    GPIO_InitStruct.Mode      = GPIO_MODE_AF_PP;
-    GPIO_InitStruct.Pull      = GPIO_NOPULL;
-    GPIO_InitStruct.Speed     = GPIO_SPEED_FREQ_VERY_HIGH;
+    GPIO_InitStruct.Pin   = GPIO_PIN_1 | GPIO_PIN_0 | GPIO_PIN_10 | GPIO_PIN_9 | GPIO_PIN_11 | GPIO_PIN_12 | GPIO_PIN_15 | GPIO_PIN_8 | GPIO_PIN_13
+                            | GPIO_PIN_7 | GPIO_PIN_14;
+    GPIO_InitStruct.Mode  = GPIO_MODE_AF_PP;
+    GPIO_InitStruct.Pull  = GPIO_NOPULL;
+    GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_VERY_HIGH;
     GPIO_InitStruct.Alternate = GPIO_AF12_FMC;
     HAL_GPIO_Init(GPIOE, &GPIO_InitStruct);
 
@@ -282,8 +282,8 @@ static void HAL_FMC_MspInit(void)
     GPIO_InitStruct.Alternate = GPIO_AF12_FMC;
     HAL_GPIO_Init(GPIOD, &GPIO_InitStruct);
 
-    GPIO_InitStruct.Pin = GPIO_PIN_2 | GPIO_PIN_1 | GPIO_PIN_0 | GPIO_PIN_3 | GPIO_PIN_5 | GPIO_PIN_4 | GPIO_PIN_13 | GPIO_PIN_14 | GPIO_PIN_12
-                          | GPIO_PIN_15 | GPIO_PIN_11;
+    GPIO_InitStruct.Pin       = GPIO_PIN_2 | GPIO_PIN_1 | GPIO_PIN_0 | GPIO_PIN_3 | GPIO_PIN_5 | GPIO_PIN_4 | GPIO_PIN_13 | GPIO_PIN_14 | GPIO_PIN_12
+                                | GPIO_PIN_15 | GPIO_PIN_11;
     GPIO_InitStruct.Mode      = GPIO_MODE_AF_PP;
     GPIO_InitStruct.Pull      = GPIO_NOPULL;
     GPIO_InitStruct.Speed     = GPIO_SPEED_FREQ_VERY_HIGH;

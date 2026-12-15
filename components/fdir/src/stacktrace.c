@@ -18,8 +18,8 @@
 /***************************** Macros Definitions ****************************/
 
 // Unwind Limits
-#define LR_STOP_UNWIND                 0xffffffffu /**< Last LR to which it is possible to unwind knowing that the signature of an exception return  */
-#define FP_STOP_UNWIND                 0x07070707u /**< Last FP to which it is possible to unwind knowing that a task stack is initialised with r7 = 0x07070707u */
+#define LR_STOP_UNWIND 0xffffffffu /**< Last LR to which it is possible to unwind knowing that the signature of an exception return  */
+#define FP_STOP_UNWIND 0x07070707u /**< Last FP to which it is possible to unwind knowing that a task stack is initialised with r7 = 0x07070707u */
 
 // ARM EXIDX entry specific constant
 #define EXIDX_ENTRY_CANT_UNWIND        0x1u        /**< EXIDX entry value when unwinding is not possible */

@@ -15,9 +15,9 @@
 
 /***************************** Macros Definitions ****************************/
 
-#define WDG_BASE_FREC_KHZ                   32u               /**< Watchdog base clock (LSI) frequency in kHz */
-#define WDG_PRESCALER                       IWDG_PRESCALER_32 /**< Watchdog counter prescaler*/
-#define WDG_MAX_TIMEOUT_MS                  ((4096u * 4u * (1u << IWDG_PRESCALER_32)) / WDG_BASE_FREC_KHZ) /**< Watchdog maximum timeout value in ms */
+#define WDG_BASE_FREC_KHZ  32u                                                            /**< Watchdog base clock (LSI) frequency in kHz */
+#define WDG_PRESCALER      IWDG_PRESCALER_32                                              /**< Watchdog counter prescaler*/
+#define WDG_MAX_TIMEOUT_MS ((4096u * 4u * (1u << IWDG_PRESCALER_32)) / WDG_BASE_FREC_KHZ) /**< Watchdog maximum timeout value in ms */
 
 /**
  * @def     MS_TO_WDG_COUNTER_VALUE(timeout_ms)
